@@ -1,0 +1,179 @@
+<section
+        x-data="uploader"
+        class="uploader mt-5 mb-5"
+>
+
+    <!-- DROP ZONE -->
+    <div
+            class="dropzone"
+            :class="{
+                    'dropzone-active': file,
+                    'dropzone-drag': isDragging
+                }"
+            @dragover.prevent="isDragging = true"
+            @dragleave.prevent="isDragging = false"
+            @drop.prevent="
+                isDragging = false;
+                handleDrop($event)
+            "
+    >
+        <input
+                type="file"
+                class="hidden"
+                @change="onFileChange"
+                x-ref="fileInput"
+        />
+
+        <div class="dropzone-inner" @click="$refs.fileInput.click()">
+
+            <!-- если файла нет -->
+            <template x-if="!file">
+                <div>
+                    <p class="text-lg font-semibold">Drop your audio here</p>
+                    <p class="text-sm text-gray-400">or click to select file</p>
+                </div>
+            </template>
+
+            <!-- если файл выбран -->
+            <template x-if="file">
+                <div class="file-info">
+                    <p class="file-name" x-text="file.name"></p>
+                    <p class="file-size" x-text="(file.size / 1024 / 1024).toFixed(2) + ' MB'"></p>
+
+                    <button
+                            class="remove-btn"
+                            @click.stop="file = null"
+                    >
+                        Remove file
+                    </button>
+                </div>
+            </template>
+
+        </div>
+    </div>
+
+    <!-- FORMAT SELECT -->
+    <div class="format-box">
+        <p class="label">Output format</p>
+
+        <div class="format-buttons">
+            <button
+                    :class="format === 'wav' ? 'active' : ''"
+                    @click="format = 'wav'"
+            >WAV</button>
+
+            <button
+                    :class="format === 'mp4' ? 'active' : ''"
+                    @click="format = 'mp4'"
+            >MP4</button>
+
+            <button
+                    :class="format === 'flac' ? 'active' : ''"
+                    @click="format = 'flac'"
+            >FLAC</button>
+        </div>
+    </div>
+
+    <!-- UPLOAD BUTTON -->
+    <button
+            class="upload-btn"
+            @click="upload"
+            :disabled="loading"
+    >
+        <span x-show="!loading">Upload & Process</span>
+        <span x-show="loading">Processing...</span>
+    </button>
+
+    <!-- LOADING BAR -->
+    <template x-if="loading">
+        <div class="loader">
+            <div class="spinner"></div>
+            <p>Separating stems...</p>
+        </div>
+    </template>
+
+    <!-- RESULT -->
+    <template x-if="result">
+        <div class="mt-2 p-3 shadow-xl">
+
+            <h3 class="text-lg font-semibold text-white mb-4">
+                Result tracks
+            </h3>
+
+            <div class="mt-6 space-y-4">
+
+                <!-- DOWNLOAD ALL -->
+                <div class="flex mb-3 justify-end">
+                    <a
+                            :href="result?.zip"
+                            download
+                            class="px-4 py-2 text-sm rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition"
+                    >
+                        Download All
+                    </a>
+                </div>
+
+                <div class="grid gap-4">
+
+                    <!-- VOCALS -->
+                    <div class="flex items-center gap-3 p-3 rounded-xl border border-zinc-700">
+                        <span class="text-sm text-zinc-300 w-20">Vocals</span>
+
+                        <audio class="w-full" controls :src="result?.stems?.vocals"></audio>
+
+                        <button
+                                @click="downloadFile(result?.stems?.vocals)"
+                                class="px-3 py-2 text-xs rounded bg-zinc-800 hover:bg-zinc-700 text-white transition"
+                        >
+                            Download
+                        </button>
+                    </div>
+
+                    <!-- DRUMS -->
+                    <div class="flex items-center gap-3 p-3 rounded-xl border border-zinc-700">
+                        <span class="text-sm text-zinc-300 w-20">Drums</span>
+
+                        <audio class="w-full" controls :src="result?.stems?.drums"></audio>
+
+                        <button
+                                @click="downloadFile(result?.stems?.drums)"
+                                class="px-3 py-2 text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white transition"
+                        >
+                            Download
+                        </button>
+                    </div>
+
+                    <!-- BASS -->
+                    <div class="flex items-center gap-3 p-3 rounded-xl border border-zinc-700">
+                        <span class="text-sm text-zinc-300 w-20">Bass</span>
+
+                        <audio class="w-full" controls :src="result?.stems?.bass"></audio>
+
+                        <button
+                                @click="downloadFile(result?.stems?.bass)"
+                                class="px-3 py-2 text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white transition"
+                        >
+                            Download
+                        </button>
+                    </div>
+
+                    <!-- OTHER -->
+                    <div class="flex items-center gap-3 p-3 rounded-xl border border-zinc-700">
+                        <span class="text-sm text-zinc-300 w-20">Other</span>
+
+                        <audio class="w-full" controls :src="result?.stems?.other"></audio>
+
+                        <button
+                                @click="downloadFile(result?.stems?.other)"
+                                class="px-3 py-2 text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white transition"
+                        >
+                            Download
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </template>
+
+</section>

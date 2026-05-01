@@ -1,0 +1,21 @@
+{
+  "name": "frontend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.0.10"
+  },
+  "dependencies": {
+    "@alpinejs/intersect": "^3.15.11",
+    "@tailwindcss/vite": "^4.2.4",
+    "alpinejs": "^3.15.11",
+    "bootstrap": "^5.3.8",
+    "vite-plugin-handlebars": "^2.0.3"
+  }
+}

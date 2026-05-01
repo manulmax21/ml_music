@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Главная | {{title}}
+    </title>
+  </head>
+  <body
+          x-data="{
+            page: '{{page}}',
+            loaded: true,
+            openMenu: false
+          }"
+          :class="{ 'body-no-scroll': openMenu }"
+  >
+    {{> header}}
+    <main class="custom-container" id="app">
+      {{> uploaderComponent}}
+    </main>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

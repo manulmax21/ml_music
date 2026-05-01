@@ -1,0 +1,50 @@
+<section
+        x-data="evaluationTable()"
+        x-init="load()"
+        class="p-4 mt-4 mb-4 bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl text-gray-100"
+>
+    <h1 class="text-2xl font-semibold mb-6">
+        Model Evaluation
+    </h1>
+
+    <!-- Loading -->
+    <template x-if="loading">
+        <div class="text-gray-400">
+            Загрузка (5 минут)...
+        </div>
+    </template>
+
+    <!-- Error -->
+    <template x-if="error">
+        <div class="text-red-400">
+            <span x-text="error"></span>
+        </div>
+    </template>
+
+    <!-- Table -->
+    <template x-if="hasData && !loading">
+        <div class="overflow-hidden rounded-xl border border-gray-800">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-gray-800 text-gray-300 uppercase text-xs">
+                <tr>
+                    <th class="px-4 py-3">Stem</th>
+                    <th class="px-4 py-3">SDR</th>
+                    <th class="px-4 py-3">SIR</th>
+                    <th class="px-4 py-3">SAR</th>
+                </tr>
+                </thead>
+
+                <tbody class="divide-y divide-gray-800">
+                <template x-for="row in data" :key="row.stem">
+                    <tr class="hover:bg-gray-800/50 transition">
+                        <td class="px-4 py-3 font-medium" x-text="row.stem"></td>
+                        <td class="px-4 py-3" x-text="row.SDR"></td>
+                        <td class="px-4 py-3" x-text="row.SIR"></td>
+                        <td class="px-4 py-3" x-text="row.SAR"></td>
+                    </tr>
+                </template>
+                </tbody>
+            </table>
+        </div>
+    </template>
+</section>
